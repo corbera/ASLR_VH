@@ -3,7 +3,7 @@ AS := as
 LD := ld
 OBJCOPY := objcopy
 
-TARGET := part3 gadgets.bin gadgets.o
+TARGET := part3 gadgets.gold
 
 DEPS := ../inc/lab.h Makefile
 
@@ -27,17 +27,11 @@ build/part3.o: part3.c $(DEPS)
 	@mkdir -p build
 	@$(CC) -c $< $(CFLAGS) -o $@
 
-build/main.o: main.c Makefile ../inc gadgets.bin
+build/main.o: main.c $(DEPS) gadgets.gold
 	@echo " CC    $<"
 	@mkdir -p build
 	@$(CC) -c $< $(CFLAGS) -o $@
 
-gadgets.o: ../part2/gadgets.s
-	@echo " AS    $<"
-	@mkdir -p build
-	@$(AS) -c $< -o $@
-
-gadgets.bin: gadgets.o
+gadgets.gold: gadgets.o
 	@echo " OBJC  $<"
-	@mkdir -p build
-	@$(OBJCOPY) -O binary gadgets.o gadgets.bin
+	@$(OBJCOPY) -O binary $< $@
